@@ -1,454 +1,818 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Health Care Center</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
-  </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medic.AI | Intelligent Healthcare</title>
 
-  <style>
-    /* General Styling */
-body {
-    background-color: #f8f9fa;
-    font-family: 'Poppins', sans-serif;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-/* Navbar */
-.navbar {
-    background: linear-gradient(90deg, #343a40, #212529);
-    padding: 15px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.navbar-brand {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #f8f9fa !important;
-    transition: transform 0.3s ease-in-out;
-}
-
-.navbar-brand:hover {
-    transform: scale(1.1);
-}
-
-.navbar-nav .nav-link {
-    font-size: 1.2rem;
-    padding: 8px 15px;
-    transition: all 0.3s ease-in-out;
-    color: #f8f9fa;
-    position: relative;
-}
-
-.navbar-nav .nav-link:hover {
-    color: #ffc107 !important;
-    transform: scale(1.1);
-}
-
-/* Logo */
-.logo img {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-}
-
-.logo img:hover {
-    transform: scale(1.2);
-    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.5);
-}
-
-/* Main Title */
-h1 {
-    color: #212529;
-    font-weight: bold;
-    text-align: center;
-    animation: fadeIn 1.5s ease-in-out;
-}
-
-/* Form Container */
-.container {
-    background: linear-gradient(135deg, #000000, #434343);
-    color: white;
-    border-radius: 15px;
-    padding: 40px;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5);
-    animation: slideUp 1s ease-in-out;
-}
-
-/* Input Fields */
-.form-control {
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 1rem;
-    border: 2px solid #ffc107;
-    transition: all 0.3s ease-in-out;
-}
-
-.form-control:focus {
-    border-color: #ff6f61;
-    box-shadow: 0px 0px 10px rgba(255, 111, 97, 0.8);
-}
-
-/* Buttons */
-.btn-primary, .btn-danger, #startSpeechRecognition {
-    border-radius: 30px;
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: all 0.3s ease-in-out;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: linear-gradient(45deg, #007bff, #0056b3);
-    border: none;
-}
-
-.btn-primary:hover {
-    background: linear-gradient(45deg, #0056b3, #003f7f);
-    transform: scale(1.1);
-}
-
-.btn-danger {
-    background: linear-gradient(45deg, #dc3545, #c82333);
-}
-
-.btn-danger:hover {
-    background: linear-gradient(45deg, #c82333, #a71d2a);
-    transform: scale(1.1);
-}
-
-#startSpeechRecognition {
-    background: linear-gradient(45deg, #28a745, #218838);
-    color: white;
-}
-
-#startSpeechRecognition:hover {
-    background: linear-gradient(45deg, #218838, #1c6b31);
-    transform: scale(1.1);
-}
-
-/* Modal Styling */
-.modal-content {
-    border-radius: 15px;
-    animation: fadeIn 0.5s ease-in-out;
-}
-
-.modal-header {
-    background-color: #343a40;
-    color: white;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-}
-
-/* Result Buttons */
-.toggle-button {
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: bold;
-    width: 150px;
-    border-radius: 5px;
-    margin: 5px;
-    color: white;
-    border: none;
-    transition: all 0.3s ease-in-out;
-}
-
-.toggle-button:hover {
-    transform: scale(1.15);
-    filter: brightness(90%);
-}
-
-.toggle-button:nth-child(1) { background: #F39334; }
-.toggle-button:nth-child(2) { background: #268AF3; }
-.toggle-button:nth-child(3) { background: #F371F9; }
-.toggle-button:nth-child(4) { background: #F8576F; }
-.toggle-button:nth-child(5) { background: #99F741; }
-.toggle-button:nth-child(6) { background: #E5E23D; }
-
-/* Animations */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes slideUp {
-    from { transform: translateY(30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .navbar-nav {
-        text-align: center;
-    }
-
-    .toggle-button {
-        width: 100%;
-        margin: 5px 0;
-    }
-}
-      /* Navbar Styling */
-        .navbar {
-            background: #343a40 !important;
-        }
-        .navbar-brand {
-            font-weight: bold;
-            font-size: 24px;
-        }
-        .nav-link {
-            color: white !important;
-            font-size: 18px;
-            margin-right: 15px;
-            transition: 0.3s;
-        }
-        .nav-link:hover {
-            text-decoration: underline;
-        }
-        .myimg {
-            height: 50px;
-            width: auto;
-            margin-right: 10px;
+    <style>
+        :root {
+            --navy: #10243b;
+            --blue: #276ef1;
+            --cyan: #23b8c9;
+            --muted: #718198;
+            --bg: #f4f8fc;
+            --white: #ffffff;
+            --border: #e8eef5;
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--navy);
+        }
 
+        button, input { font: inherit; }
+        a { text-decoration: none; color: inherit; }
+
+        .app { min-height: 100vh; }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: Manrope, sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #276ef1, #23b8c9);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .brand span { color: var(--blue); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #65748a;
+        }
+
+        .nav a:hover, .nav a.active { color: var(--blue); }
+
+        .nav-cta {
+            background: #edf4ff;
+            color: var(--blue) !important;
+            padding: 11px 17px;
+            border-radius: 11px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #10243b 0%, #173c61 65%, #126d82 100%);
+            color: white;
+            padding: 65px 7% 95px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -90px;
+            top: -220px;
+            box-shadow: 0 0 0 55px rgba(255,255,255,.025),
+                        0 0 0 110px rgba(255,255,255,.025);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            color: #a8e9f1;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow i { color: #55dfc5; }
+
+        .hero h1 {
+            font-family: Manrope, sans-serif;
+            font-size: clamp(34px, 5vw, 57px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            max-width: 700px;
+            margin: 25px 0 17px;
+        }
+
+        .hero h1 span { color: #55d7d0; }
+
+        .hero p {
+            max-width: 590px;
+            color: #c4d4e4;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 30px;
+            color: #d4e3ef;
+            font-size: 13px;
+        }
+
+        .trust-row i { color: #58ddc5; margin-right: 7px; }
+
+        .main {
+            max-width: 1200px;
+            margin: -48px auto 0;
+            padding: 0 25px 70px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .checker {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 18px 55px rgba(30,60,90,.10);
+            padding: 34px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: Manrope, sans-serif;
+            font-size: 23px;
+            letter-spacing: -.6px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .step {
+            font-size: 12px;
+            color: var(--blue);
+            background: #edf4ff;
+            padding: 9px 13px;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 11px;
+        }
+
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #dce5f0;
+            border-radius: 13px;
+            padding: 7px 8px 7px 16px;
+            transition: .2s;
+        }
+
+        .input-wrap:focus-within {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(39,110,241,.08);
+        }
+
+        .input-wrap > i {
+            color: #92a1b4;
+            margin-right: 12px;
+        }
+
+        .input-wrap input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 12px 0;
+            color: var(--navy);
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .input-wrap input::placeholder { color: #a0adbc; }
+
+        .voice-btn {
+            border: none;
+            background: #edf4ff;
+            color: var(--blue);
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .voice-btn:hover { background: #dceaff; }
+        .voice-btn.listening { background: #fff0f0; color: #e14c5c; }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .transcription {
+            color: var(--blue);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .popular {
+            margin-top: 25px;
+        }
+
+        .popular-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #8290a2;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 12px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .chip {
+            border: 1px solid #e3eaf3;
+            background: #f8fafc;
+            padding: 9px 14px;
+            border-radius: 30px;
+            color: #52647b;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .chip:hover {
+            background: #edf4ff;
+            color: var(--blue);
+            border-color: #b9d2ff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 26px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(100deg, #276ef1, #168eae);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+            box-shadow: 0 8px 20px rgba(39,110,241,.20);
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(39,110,241,.27);
+        }
+
+        .submit-btn:disabled { opacity: .7; cursor: wait; }
+
+        .message {
+            margin-top: 16px;
+            padding: 13px 15px;
+            background: #fff8e8;
+            color: #946313;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .results { margin-top: 35px; }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 14px;
+            background: #eaf7f5;
+            color: #159b87;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .result-header h2 {
+            font-family: Manrope, sans-serif;
+            font-size: 22px;
+        }
+
+        .result-header p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .disease-card {
+            padding: 25px;
+            border: 1px solid #dcece9;
+            background: linear-gradient(120deg, #f0fbf9, #f6fbff);
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+
+        .disease-card .small-label {
+            color: #159b87;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .disease-card h3 {
+            font-family: Manrope, sans-serif;
+            font-size: 25px;
+            margin-top: 9px;
+        }
+
+        .disease-card p {
+            color: #61748a;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .info-card {
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            background: white;
+        }
+
+        .info-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .info-card h3 i {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            background: #edf4ff;
+            color: var(--blue);
+            border-radius: 9px;
+        }
+
+        .info-card ul {
+            padding-left: 18px;
+            color: #65748a;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .info-card p {
+            color: #65748a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .disclaimer {
+            margin-top: 22px;
+            padding: 15px;
+            background: #fff8e8;
+            color: #806326;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .feature {
+            padding: 21px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .feature i {
+            font-size: 20px;
+            color: var(--blue);
+            margin-bottom: 13px;
+        }
+
+        .feature h3 { font-size: 14px; margin-bottom: 7px; }
+        .feature p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #8290a2;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            background: white;
+        }
+
+        @media(max-width: 700px) {
+            .topbar { padding: 0 5%; height: 67px; }
+            .brand { font-size: 19px; }
+            .nav { gap: 13px; font-size: 12px; }
+            .nav .optional { display: none; }
+            .hero { padding: 48px 6% 80px; }
+            .hero h1 { letter-spacing: -1px; }
+            .main { padding: 0 14px 45px; }
+            .checker { padding: 22px 17px; }
+            .section-heading h2 { font-size: 19px; }
+            .info-grid, .features { grid-template-columns: 1fr; }
+            .input-wrap { flex-wrap: wrap; }
+            .input-wrap input { width: 65%; }
+            .voice-btn { padding: 10px; }
+            .trust-row { gap: 12px; }
+        }
     </style>
 </head>
+
 <body>
-   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <div class="logo">
-                <img class="myimg" src="{{ url_for('static', filename='img.png') }}" alt="Health Center Logo">
+<div class="app">
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            Medic<span>.AI</span>
+        </a>
+
+        <nav class="nav">
+            <a href="/" class="active">Home</a>
+            <a href="/about" class="optional">About</a>
+            <a href="/contact" class="optional">Contact</a>
+            <a href="/blog" class="optional">Blog</a>
+            <a href="#checker" class="nav-cta">Check Symptoms <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">
+                <i class="fa-solid fa-sparkles"></i>
+                Intelligent Healthcare Assistant
             </div>
-            <a class="navbar-brand" href="/">Health Center</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-<!--                    <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>-->
-                    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
-                </ul>
-                <form class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Search">
-                    <button class="btn btn-outline-success" type="submit">Search</button>
-                </form>
-            </div>
-        </div>
-    </nav>
 
+            <h1>Understand your health.<br><span>One symptom at a time.</span></h1>
 
+            <p>
+                Share the symptoms you're experiencing and explore
+                AI-powered health information, precautions and wellness
+                recommendations through one simple experience.
+            </p>
 
-<!-- main form of page -->
-<h1 class="mt-4 my-4 text-center text-green" >Health Care Center</h1>
-<div class="container my-4 mt-4" style="background: black; color: white; border-radius: 15px; padding: 40px;">
-    <form action="/predict" method="post">
-        <div class="form-group">
-            <label for="symptoms">Select Symptoms:</label>
-            <input type="text" class="form-control", id="symptoms" name="symptoms" placeholder="type systems such as itching, sleeping, aching etc">
-
-        </div>
-        <br>
-        <button type="button" id="startSpeechRecognition" class="btn btn-primary" style="margin-left:3px;border:1px solid white; border-radius:20px;">
-            Start Speech Recognition
-        </button>
-        <br>
-
-        <!-- Display the transcribed text here -->
-        <div name="mysysms" id="transcription"></div>
-
-        {% if message %}
-        <p>{{ message }}</p>
-        {% endif %}
-        <br>
-
-        <button type="submit" class="btn btn-danger btn-lg" style="width: 100%; padding: 14px; margin-bottom: 5px;">Predict</button>
-    </form>
-</div>
-
-
-
-
-
-
-
-
-{% if predicted_disease %}
-
-<!-- Results -->
-<h1 class="text-center my-4 mt-4">Our AI System Results</h1>
-<div class="container">
-
-    <div class="result-container">
-        <!-- Buttons to toggle display -->
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#diseaseModal" style="padding:4px;  margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#F39334;color:black;">Disease</button>
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#descriptionModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#268AF3 ;color:black;">Description</button>
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#precautionModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#F371F9 ;color:black;">Precaution</button>
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#medicationsModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px;border-radius:5px; background:#F8576F ;color:black;">Medications</button>
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#workoutsModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#99F741 ;color:black;">Workouts</button>
-        <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#dietsModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#E5E23D;color:black;">Diets</button>
-    </div>
-</div>
-
-{% endif %}
-
-<!-- Disease Modal -->
-    <div class="modal fade" id="diseaseModal" tabindex="-1" aria-labelledby="diseaseModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;"> <!-- Set header background color inline -->
-                    <h5 class="modal-title" id="diseaseModalLabel">Predicted Disease</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" style="background-color: #modal-body-color;"> <!-- Set modal body background color inline -->
-                    <p>{{ predicted_disease }}</p>
-                </div>
+            <div class="trust-row">
+                <span><i class="fa-solid fa-check-circle"></i> ML-powered analysis</span>
+                <span><i class="fa-solid fa-microphone"></i> Voice input</span>
+                <span><i class="fa-solid fa-shield-heart"></i> Easy to use</span>
             </div>
         </div>
-    </div>
+    </section>
 
+    <main class="main">
 
-    <!-- Description Modal -->
-    <div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;">
-                    <h5 class="modal-title" id="descriptionModalLabel">Description</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <section class="checker" id="checker">
+            <div class="section-heading">
+                <div>
+                    <h2>Let's understand how you feel</h2>
+                    <p>Enter your symptoms to get started.</p>
                 </div>
-                <div class="modal-body">
+                <div class="step">STEP 01 / 01</div>
+            </div>
+
+            <form action="/predict" method="post" id="symptomForm">
+
+                <label class="input-label" for="symptoms">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    Describe your symptoms
+                </label>
+
+                <div class="input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="symptoms"
+                        name="symptoms"
+                        placeholder="e.g. headache, fever, fatigue..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="button" class="voice-btn" id="startSpeechRecognition">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span id="voiceText">Speak symptoms</span>
+                    </button>
+                </div>
+
+                <p class="hint">
+                    Enter symptom names separated by commas. Use the microphone
+                    to describe your symptoms by voice.
+                </p>
+
+                <div id="transcription" class="transcription" aria-live="polite"></div>
+
+                <div class="popular">
+                    <div class="popular-title">Common symptom examples</div>
+                    <div class="chips">
+                        <button type="button" class="chip" data-symptom="headache">Headache</button>
+                        <button type="button" class="chip" data-symptom="high fever">Fever</button>
+                        <button type="button" class="chip" data-symptom="cough">Cough</button>
+                        <button type="button" class="chip" data-symptom="fatigue">Fatigue</button>
+                        <button type="button" class="chip" data-symptom="itching">Itching</button>
+                        <button type="button" class="chip" data-symptom="joint pain">Joint pain</button>
+                    </div>
+                </div>
+
+                {% if message %}
+                <div class="message">
+                    <i class="fa-solid fa-circle-info"></i>
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="submit-btn" id="predictBtn">
+                    Analyze My Symptoms
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        {% if predicted_disease %}
+        <section class="results" id="results">
+
+            <div class="result-header">
+                <div class="result-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div>
+                    <h2>Your Analysis Results</h2>
+                    <p>Here is the information generated by the prediction system.</p>
+                </div>
+            </div>
+
+            <div class="disease-card">
+                <div class="small-label">
+                    <i class="fa-solid fa-brain"></i> Predicted condition
+                </div>
+                <h3>{{ predicted_disease }}</h3>
+                <p>
+                    This is a machine-learning prediction based on the
+                    symptoms provided. It is not a confirmed diagnosis.
+                </p>
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-book-medical"></i> Description</h3>
                     <p>{{ dis_des }}</p>
                 </div>
-            </div>
-        </div>
-    </div>
 
-<!-- Precaution Modal -->
-    <div class="modal fade" id="precautionModal" tabindex="-1" aria-labelledby="precautionModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;">
-                    <h5 class="modal-title" id="precautionModalLabel">Precaution</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-shield-heart"></i> Precautions</h3>
                     <ul>
                         {% for i in my_precautions %}
-                            <li>{{ i }}</li>
+                        <li>{{ i }}</li>
                         {% endfor %}
                     </ul>
                 </div>
-            </div>
-        </div>
-    </div>
 
-
-
-
-    <!-- Medications Modal -->
-    <div class="modal fade" id="medicationsModal" tabindex="-1" aria-labelledby="medicationsModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;">
-                    <h5 class="modal-title" id="medicationsModalLabel">Medications</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-pills"></i> Medications</h3>
                     <ul>
                         {% for i in medications %}
-                            <li>{{ i }}</li>
+                        <li>{{ i }}</li>
                         {% endfor %}
                     </ul>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Workouts Modal -->
-    <div class="modal fade" id="workoutsModal" tabindex="-1" aria-labelledby="workoutsModalLabel" aria-hidden="true">
-        <div class="modal-dialog" >
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;">
-                    <h5 class="modal-title" id="workoutsModalLabel">Workouts</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-person-running"></i> Workouts</h3>
                     <ul>
                         {% for i in workout %}
-                            <li>{{ i }}</li>
+                        <li>{{ i }}</li>
                         {% endfor %}
                     </ul>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Diets Modal -->
-    <div class="modal fade" id="dietsModal" tabindex="-1" aria-labelledby="dietsModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #020606; color:white;">
-                    <h5 class="modal-title" id="dietsModalLabel">Diets</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-apple-whole"></i> Diet recommendations</h3>
                     <ul>
                         {% for i in my_diet %}
-                            <li>{{ i }}</li>
+                        <li>{{ i }}</li>
                         {% endfor %}
                     </ul>
                 </div>
+
             </div>
-        </div>
-    </div>
 
+            <div class="disclaimer">
+                <strong><i class="fa-solid fa-triangle-exclamation"></i> Medical disclaimer:</strong>
+                This application is an educational health-information tool.
+                Its predictions and recommendations may be inaccurate and
+                must not replace professional medical advice, diagnosis or treatment.
+                Consult a qualified healthcare professional for medical concerns.
+                Seek urgent care for severe or rapidly worsening symptoms.
+            </div>
 
+        </section>
+        {% endif %}
 
-        <script>
-    document.addEventListener("DOMContentLoaded", function () {
-    const startSpeechRecognitionButton = document.getElementById("startSpeechRecognition");
-    const transcriptionDiv = document.getElementById("transcription");
+        <section class="features">
+            <div class="feature">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Machine Learning</h3>
+                <p>Explore symptom-based predictions generated by the existing ML model.</p>
+            </div>
 
-    // Check for browser support
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-        alert("Speech recognition is not supported in this browser.");
-        return;
-    }
+            <div class="feature">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <h3>Voice Assistance</h3>
+                <p>Describe symptoms using voice input in supported browsers.</p>
+            </div>
 
-    let recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.continuous = false; // Stop after first recognition
-    recognition.interimResults = false; // Don't show partial results
+            <div class="feature">
+                <i class="fa-solid fa-heart-circle-check"></i>
+                <h3>Wellness Information</h3>
+                <p>Access health descriptions, precautions and lifestyle information.</p>
+            </div>
+        </section>
 
-    startSpeechRecognitionButton.addEventListener("click", function () {
-        transcriptionDiv.textContent = "Listening...";
-        recognition.start();
+    </main>
+
+    <footer>
+        © 2026 Medic.AI · Built for educational and informational purposes.
+    </footer>
+
+</div>
+
+<script>
+    const symptomInput = document.getElementById("symptoms");
+    const voiceButton = document.getElementById("startSpeechRecognition");
+    const voiceText = document.getElementById("voiceText");
+    const transcription = document.getElementById("transcription");
+
+    // Common symptom chips
+    document.querySelectorAll(".chip").forEach(button => {
+        button.addEventListener("click", () => {
+            const symptom = button.dataset.symptom;
+            const current = symptomInput.value.trim();
+
+            if (!current) {
+                symptomInput.value = symptom;
+            } else {
+                const existing = current.split(",").map(s => s.trim().toLowerCase());
+                if (!existing.includes(symptom.toLowerCase())) {
+                    symptomInput.value = current + ", " + symptom;
+                }
+            }
+
+            symptomInput.focus();
+        });
     });
 
-    recognition.onresult = function (event) {
-        const result = event.results[0][0].transcript;
-        transcriptionDiv.textContent = result;
-    };
+    // Browser speech recognition
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    recognition.onerror = function (event) {
-        transcriptionDiv.textContent = "Error occurred: " + event.error;
-    };
+    if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-IN";
+        recognition.continuous = false;
+        recognition.interimResults = false;
 
-    recognition.onend = function () {
-        console.log("Speech recognition ended.");
-    };
-});
+        voiceButton.addEventListener("click", () => {
+            try {
+                recognition.start();
+                voiceButton.classList.add("listening");
+                voiceText.textContent = "Listening...";
+                transcription.textContent = "Listening to your symptoms...";
+            } catch (error) {
+                transcription.textContent = "Please wait and try again.";
+            }
+        });
 
+        recognition.onresult = (event) => {
+            const spokenText = event.results[0][0].transcript;
+
+            symptomInput.value = symptomInput.value.trim()
+                ? symptomInput.value.trim() + ", " + spokenText
+                : spokenText;
+
+            transcription.textContent = "Voice input added: " + spokenText;
+        };
+
+        recognition.onerror = (event) => {
+            transcription.textContent = "Voice recognition error: " + event.error;
+        };
+
+        recognition.onend = () => {
+            voiceButton.classList.remove("listening");
+            voiceText.textContent = "Speak symptoms";
+        };
+    } else {
+        voiceButton.addEventListener("click", () => {
+            transcription.textContent =
+                "Speech recognition is not supported in this browser. Please type your symptoms.";
+        });
+    }
+
+    // Loading state
+    document.getElementById("symptomForm").addEventListener("submit", () => {
+        const button = document.getElementById("predictBtn");
+        button.disabled = true;
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing symptoms...';
+    });
+
+    // Scroll to results after prediction
+    {% if predicted_disease %}
+    window.addEventListener("load", () => {
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+    {% endif %}
 </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
 </body>
-
 </html>
